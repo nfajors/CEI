@@ -1,5 +1,6 @@
 # Weekly health check for the Guidebook (D3, C7):
-#  1. every outbound link is checked with lychee; a single "Broken links" issue is
+#  1. every outbound link is checked with lychee (failures re-checked over HTTP/1.1
+#     by scripts/recheck-links.mjs); a single "Broken links" issue is
 #     opened or updated when something fails (and closed when everything passes),
 #     so a dead resource is noticed within a week instead of by a student;
 #  2. the data files are validated (scripts/check-site.mjs);
@@ -59,8 +60,20 @@ jobs:
             --exclude 'workatastartup\.com'
             --user-agent 'Mozilla/5.0 (compatible; CEI-Guidebook-LinkCheck/1.0; +https://github.com/nfajors/CEI)'
             index.html data/*.js
+          # As an input, not in args: with markdown (the default) the action appends a
+          # "Full Github Actions output" line to the file, which breaks the JSON.
+          format: json
           fail: false
-          output: lychee-report.md
+          output: lychee.json
+
+      # lychee's HTTP/2 client trips on a few servers that load fine in a browser
+      # ("HTTP/2 protocol error"). Try every failed link again over HTTP/1.1 and
+      # report only the ones that fail twice.
+      - name: Re-check the failures
+        id: recheck
+        run: |
+          node scripts/recheck-links.mjs lychee.json lychee-report.md
+          cat lychee-report.md >> "$GITHUB_STEP_SUMMARY"
 
       # Keep ONE broken-links issue: update it while links fail, close it when they pass.
       - name: Find the open broken-links issue
@@ -74,7 +87,7 @@ jobs:
           echo "number=$number" >> "$GITHUB_OUTPUT"
 
       - name: Open or update the broken-links issue
-        if: steps.lychee.outputs.exit_code != 0 && github.event_name != 'pull_request'
+        if: steps.recheck.outputs.failed == 'true' && github.event_name != 'pull_request'
         uses: peter-evans/create-issue-from-file@v5
         with:
           title: Broken links in the Guidebook
@@ -83,7 +96,7 @@ jobs:
           issue-number: ${{ steps.issue.outputs.number }}
 
       - name: Close the broken-links issue when every link passes
-        if: steps.lychee.outputs.exit_code == 0 && github.event_name != 'pull_request' && steps.issue.outputs.number != ''
+        if: steps.recheck.outputs.failed == 'false' && github.event_name != 'pull_request' && steps.issue.outputs.number != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh issue close "${{ steps.issue.outputs.number }}" --repo "$GITHUB_REPOSITORY" --comment "Every link passed this week's check, so this is closed. A new report opens here if one fails again." 
@@ -93,7 +106,7 @@ jobs:
       # site having a bad minute, so they are listed as a warning instead; the Monday run
       # still reports every failure in the broken-links issue.
       - name: Fail the pull request on broken links
-        if: steps.lychee.outputs.exit_code != 0 && github.event_name == 'pull_request'
+        if: steps.recheck.outputs.failed == 'true' && github.event_name == 'pull_request'
         run: |
           cat lychee-report.md
           if grep -E '\[4[0-9]{2}\] <' lychee-report.md; then
