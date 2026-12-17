@@ -44,7 +44,12 @@ const ALLIANCE = {
   programUrl: 'https://business.missouri.edu/student-development/learning-doing/entrepreneurship-alliance',
   // The "Scan to Apply" QR on the spring 2027 recruiting slide opens this form.
   applyUrl: 'https://airtable.com/app4LkFA6G9yvhL13/pag6abyWP2OEtAAoK/form',
-  verifiedOn: '2026-11-24',
+  // While applications are open, set applyOpen: true and the Apply button
+  // shows. Once they close, set it to false: the button gives way to
+  // applyClosedLabel, and the program page becomes the main button.
+  applyOpen: false,
+  applyClosedLabel: 'Spring 2027 applications closed Dec 11',
+  verifiedOn: '2026-12-17',
   // Shown above the list under "Workshop files".
   slidesNote: 'CEI-branded slides are posted for all eight workshops, with each week\'s handouts beside them. Questions: cei@missouri.edu.',
 
@@ -59,7 +64,7 @@ const ALLIANCE = {
 
   /* The cohort that is recruiting now. */
   dates: [
-    { when: 'Dec 11, 2026', what: 'Applications close', note: 'Applications open the first week of the fall semester. Apply as a solo founder or as a team.' },
+    { when: 'Dec 11, 2026', what: 'Applications closed', note: 'The spring 2027 cohort is set. The next round opens the first week of the fall 2027 semester, for spring 2028; apply as a solo founder or as a team.' },
     { when: 'Mon, Feb 8, 2027', what: 'Workshop 1', note: 'Then every Monday, 5:30 to 8 pm, for eight workshops.' },
     { when: 'Mon, Mar 29, 2027', what: 'No workshop', note: 'Spring break, between Weeks 7 and 8.' },
     { when: 'Fri, Apr 9, 2027', what: 'Final Pitch Competition', note: 'Pitches to the judges, their deliberation, then the winners\' luncheon.' }
@@ -68,7 +73,7 @@ const ALLIANCE = {
   /* The program in brief (the "Who it is for" block). */
   about: [
     { title: 'Who can apply', text: 'Any Mizzou undergraduate or graduate student with a startup or business idea. Teams are encouraged but not required.' },
-    { title: 'When to apply', text: 'Applications open the first week of the fall semester and close before finals. The program runs each spring.' },
+    { title: 'When to apply', text: 'Applications open the first week of the fall semester and close before finals. The program runs each spring. Applications for spring 2027 closed on December 11, 2026; the next round opens in fall 2027.' },
     { title: 'Credit', text: 'The EA is not a course: you do not receive college credit or a grade for it.' },
     { title: 'Mentors', text: 'You learn alongside the cohort, get one-on-one mentoring from founders, investors, and experienced entrepreneurs, and meet EA alumni.' }
   ],
@@ -105,7 +110,9 @@ const ALLIANCE = {
     guide: [{ to: 'ea-week-6', label: 'Week 6: Learning to pitch' }, { to: 'howto-pitch-deck', label: 'How do I build my first pitch deck?' }]
   },
 
-  /* What the application asks (the fields on the form). */
+  /* What the application asks (the fields on the form). applicationSub is
+     the line under the heading; change it when applications open or close. */
+  applicationSub: 'Applications for spring 2027 closed on December 11, 2026. The form asks for seven short answers; use the guidebook links beside each one to get ready for the next round, which opens the first week of the fall 2027 semester.',
   application: [
     { q: 'Your idea', hint: 'What you are building, in plain words.', guide: [{ to: 'howto-problem', label: 'How do I find a problem worth solving?' }] },
     { q: 'Target market', hint: 'Who has the problem, and how many of them there are.', guide: [{ to: 'term-beachhead-market', label: 'Beachhead Market' }, { to: 'term-tam-sam-som', label: 'TAM / SAM / SOM' }] },
@@ -176,6 +183,7 @@ const ALLIANCE = {
         ] }
       ],
       materials: [
+        { label: 'The Business Model Canvas and customer segments (slides)', file: 'assets/ea/ea-week1-business-model-canvas-and-customer-segments.pdf', type: 'PDF', size: '225 KB', note: 'The workshop deck: the startup formula, the nine blocks of the canvas, the value proposition canvas, painkiller or vitamin, and a sample customer profile' },
         { label: 'Start with the problem (slides)', file: 'assets/ea/ea-week1-start-with-the-problem.pptx', type: 'PowerPoint', size: '200 KB', note: 'Where opportunities come from, the problem statement and its three common mistakes, "We help X do Y by doing Z," and where both sentences land on the canvas' },
         { label: 'Blank canvas to print', file: 'assets/ea/ea-week1-blank-business-model-canvas.pdf', type: 'PDF', size: '40 KB', note: 'Strategyzer, CC BY-SA 3.0. Prints on A3 or tabloid' }
       ],
@@ -228,7 +236,8 @@ const ALLIANCE = {
       materials: [
         { label: 'Find your beachhead (slides)', file: 'assets/ea/ea-week2-find-your-beachhead.pptx', type: 'PowerPoint', size: '230 KB', note: 'Four ways to segment, scoping up and down, Bevel and Square, and choosing one beachhead and two backups' },
         { label: 'Go talk to customers (slides)', file: 'assets/ea/ea-week2-go-talk-to-customers.pptx', type: 'PowerPoint', size: '450 KB', note: 'The fieldwork plan, recruiting, a cold email that works, gold words, pass lines, and two interview drills' },
-        { label: 'Interviewing potential customers', file: 'assets/ea/ea-week4-interviewing-potential-customers.pdf', type: 'PDF', size: '70 KB', note: 'Questions to ask, and mistakes to avoid' }
+        { label: 'Interviewing potential customers', file: 'assets/ea/ea-week2-interviewing-potential-customers.pdf', type: 'PDF', size: '70 KB', note: 'Questions to ask, and mistakes to avoid' },
+        { label: 'Interviewing potential customers (Word)', file: 'assets/ea/ea-week2-conducting-interviews-with-potential-customers.docx', type: 'Word', size: '25 KB', note: 'The same handout, to edit or fill in' }
       ],
       guide: [
         { url: 'https://libraryguides.missouri.edu/entrepreneurshipalliance', label: 'MU Libraries research guide for the EA' },
@@ -254,6 +263,7 @@ const ALLIANCE = {
         'Climb the truth curve only as far as you need: conversations, then mockups, then concierge and Wizard of Oz tests (you deliver the service by hand), then a working MVP. What people say is not what they do.'
       ],
       materials: [
+        { label: 'Prototypes and MVP testing (slides)', file: 'assets/ea/ea-week3-prototypes-and-mvp-testing.pdf', type: 'PDF', size: '155 KB', note: 'The workshop deck: "what if" questions, the adoption life cycle, types of prototypes, the desirability hypothesis, ways to test it, and behavior over compliments' },
         { label: 'Test the riskiest assumption first (slides)', file: 'assets/ea/ea-week3-test-the-riskiest-assumption.pptx', type: 'PowerPoint', size: '205 KB', note: 'Twelve questions that surface assumptions, the risk and uncertainty map, pass lines, the truth curve, and concierge tests' }
       ],
       guide: [
@@ -264,21 +274,21 @@ const ALLIANCE = {
         { url: 'https://missouri.qualtrics.com', label: 'Mizzou Qualtrics, for surveys' }
       ] },
     { n: 4, date: '2027-03-01', title: 'Pricing and scaling',
-      summary: 'New in 2027. Week 3 ends with willingness-to-pay tests; this week turns what they showed into a price, checks whether one customer makes you money, and asks what breaks when you have ten times the customers. The numbers you leave with feed the break-even and projections in Week 5.',
+      summary: 'New in 2027. Week 3 ends with tests of what customers will do; this week turns what they showed into a price. You list your costs, find your break-even, pick a pricing model, check whether a customer is worth winning, and ask what breaks when you have ten times the customers. The numbers you leave with feed the projections in Week 5.',
       covers: [
-        'Price is the fastest lever you have. On a $20 product that costs $12 to make, a 10% price rise lifts what you keep on each sale by 25%; 10% more customers lifts it by 10%, and you have to go and find them.',
-        'Your price lives between your cost to deliver (the floor) and the value to the customer (the ceiling). Competitors\' prices are a reference point. Price on value and capture a fraction of it; cost plus a markup is the common mistake.',
-        'Value math: add up what you save or earn the customer each month, using numbers from your interviews, then charge a fraction of it.',
-        'Charge along a value metric that grows with the customer\'s value: per seat or location, per use, per outcome, a subscription, a device plus refills, or freemium.',
-        'Good, better, best: three tiers, with the top one anchoring the middle one you want most customers to pick.',
-        'Ask four price questions (too expensive to consider, expensive but worth it, a bargain, too cheap to trust), then try to sell: a deposit, a pre-order, or a letter of intent is the evidence that counts.',
-        'Test one price at a time and start high: a price ladder, split landing-page traffic, or a pre-order. Discounting down is easy; raising prices later is hard.',
-        'Unit economics: price, gross margin, the cost to win a customer (CAC), payback, lifetime, and lifetime value (LTV). Rules of thumb: LTV at least 3 times CAC, and CAC earned back inside 12 months.',
-        'Scaling means revenue grows faster than cost. Doing the work by hand breaks even early but barely grows; ask what breaks first at 10 times the customers: founder time, suppliers, acquisition, support, cash, or quality.'
+        'Price is a decision, not a calculation. Your costs set the floor, what customers value sets the ceiling, and your price is where you choose to stand between them.',
+        'Three ways to set a price: cost-plus (simple and safe, but ignores what customers would pay), competitor-based (a useful check that copies their mistakes too), and value-based (what the solution is worth to the customer: time saved, money earned, pain removed). Use cost-plus to find the floor, competitors as a reference, and value to set the price.',
+        'Fixed costs (hosting, internet, rent, insurance) stay the same whatever you sell; variable costs (materials, packaging, shipping, payment fees, the cost to win each customer) grow with every sale. The break-even point is where total revenue equals total expenses.',
+        'Worked example: a news site with $70 a month in fixed costs, four articles at $50 each, and $2 to win each of 400 subscribers spends $1,070 a month, so it breaks even at $2.68 per subscriber. At $9.99 a month and ten articles, it needs 72 subscribers, and each one after that adds about $8 a month of profit.',
+        'Pricing models: a one-time sale, a subscription, freemium, tiers (good, better, best), bundles and add-ons, or usage-based (per hour, per order, per seat).',
+        'Is a customer worth winning? The conversion rate (50 buyers from 1,000 visitors is 5%), the cost to win a customer (CAC), and the customer\'s lifetime value (LTV): $7.99 a month for 12 months is about $96. A healthy business earns much more from a customer than it spends to win one.',
+        'Test your price: ask what they paid the last time they solved the problem, not what they would pay; show two prices to two groups; take pre-orders at your planned price; and start higher, because a discount is easier to give than a price rise.',
+        'Growing means revenue and costs rise together; scaling means revenue rises faster than costs, as fixed costs spread over more customers. Ask what breaks first at ten times the customers: people, process, supply, or cash.'
       ],
-      goals: ['Leave with a price (or three tiers), your gross margin per customer, your cost to win one, and one price test with a pass line. Bring them to Week 5.'],
+      goals: ['List your fixed and variable costs in the break-even calculator, and find your break-even price and your break-even number of customers.', 'Choose a pricing model and a first price, and say why.', 'Plan one test of that price, and bring the numbers to Week 5.'],
       materials: [
-        { label: 'Pricing and scaling (slides)', file: 'assets/ea/ea-week4-pricing-and-scaling.pptx', type: 'PowerPoint', size: '305 KB', note: 'Value-based pricing, the value metric, tiers, price questions and tests, unit economics, and what breaks at 10 times the customers' }
+        { label: 'Pricing and scaling (slides)', file: 'assets/ea/ea-week4-pricing-and-scaling.pdf', type: 'PDF', size: '170 KB', note: 'Three ways to set a price, fixed and variable costs, break-even with the news-site example, pricing models, CAC and LTV, price tests, and what breaks at ten times the customers' },
+        { label: 'Break-even calculator', file: 'assets/ea/ea-week4-break-even-calculator.xlsx', type: 'Excel', size: '9 KB', note: 'Three calculators: price, subscribers, open-ended. The work session starts here' }
       ],
       guide: [
         { to: 'howto-pricing', label: 'How do I price my product?' },
@@ -306,12 +316,13 @@ const ALLIANCE = {
         'A second example: 3D-printed trinkets that sell for $10 and cost $1 to make, with $170 a month in internet and co-working rent and an $800 printer. Each sale contributes $9, so 19 sales a month cover the monthly costs, and about 89 more pay for the printer.',
         'Cash comes and goes three ways: operating (day-to-day cash, receivables and payables, taxes), investing (equipment, land, securities), and financing (loans and long-term debt).',
         'Legal structure: an LLC is simple and cheap and suits a business you fund yourself; a C-Corp, usually in Delaware, is what venture investors expect. Do nothing and your personal assets are exposed. The MU Law Entrepreneurship Legal Clinic helps you choose, for free.',
+        'With more than one owner, put an operating agreement in writing while everyone is still friends: who owns what share, who does what, who puts money in and how profits are paid, how votes and ties work, what happens if a founder leaves, and how the business is sold or closed.',
         'Build projections bottom-up from assumptions a judge can test (new customers a month, churn, price), not from a share of the market. Use the price, margin, and acquisition cost from Week 4.'
       ],
       goals: ['Build a 1-year projection by month and a 5-year projection by year. The profit-and-loss template has a sheet for each.'],
       materials: [
+        { label: 'Financial projections, B.A.I.L.L., and legal structure (slides)', file: 'assets/ea/ea-week5-financial-projections-baill-and-legal-structure.pdf', type: 'PDF', size: '165 KB', note: 'The workshop deck: your B.A.I.L.L. team, why a banker matters, five terms, cash flow, break-even, how a P&L adds up, projections, business structures, and the operating agreement' },
         { label: 'The numbers and the people (slides)', file: 'assets/ea/ea-week5-the-numbers-and-the-people.pptx', type: 'PowerPoint', size: '225 KB', note: 'B.A.I.L.L. and the five C\'s of credit, accounting basics, reading a P&L, break-even, cash flow and runway, LLC or C-Corp, and projections a judge can believe' },
-        { label: 'Break-even calculator', file: 'assets/ea/ea-week5-break-even-calculator.xlsx', type: 'Excel', size: '9 KB', note: 'Three calculators: price, subscribers, open-ended' },
         { label: 'Profit-and-loss template', file: 'assets/ea/ea-week5-profit-and-loss-template.xlsx', type: 'Excel', size: '9 KB', note: 'Monthly for year 1, annual for 5 years' }
       ],
       guide: [
@@ -335,10 +346,12 @@ const ALLIANCE = {
         'The murder board: before the real thing, pitch to a panel whose job is to tear it apart with the hardest questions they can find.',
         'Practice, out loud and on a timer, until the ten minutes are comfortable.',
         'Every EA pitch follows the Sequoia Capital template; the rules for the final are in Week 7.',
-        'Seven criteria, 100 points: build the deck around how the judges score it (Awards and judging, below).'
+        'Seven criteria, 100 points: build the deck around how the judges score it (Awards and judging, below).',
+        'Where the ten minutes go: about a minute and a half each on the hook and problem and on the solution, two minutes each on customer evidence and on the business model, and a minute each on the team, the use of funds, and the close.',
+        'Numbers beat adjectives: "We interviewed this many students, and this many said it is a weekly problem" beats "Students love our idea." Pull the evidence from Weeks 2 to 5.'
       ],
       materials: [
-        { label: 'Learning to pitch (slides)', file: 'assets/ea/ea-week6-learning-to-pitch.pptx', type: 'PowerPoint', size: '285 KB', note: 'The Sequoia deck slide by slide, how the judges score, the murder board, judge Q&A, and the rules for the final' }
+        { label: 'Learning to pitch (slides)', file: 'assets/ea/ea-week6-learning-to-pitch.pdf', type: 'PDF', size: '165 KB', note: 'What you are preparing for, the 100-point rubric, where the ten minutes go, numbers over adjectives, slide design, the questions you will get, and a rehearsal schedule' }
       ],
       guide: [
         { to: 'howto-pitch-deck', label: 'How do I build my first pitch deck?' },

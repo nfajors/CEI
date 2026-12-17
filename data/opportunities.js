@@ -21,10 +21,11 @@
 const OPPORTUNITIES = [
   // --- Mizzou and mid-Missouri ---
   { name: 'Leslie Flegel Entrepreneurship Alliance', org: 'Trulaske CEI', type: 'Accelerator', phase: 2,
-    // Direct link to the application form; the program page is on the resource card.
-    url: 'https://airtable.com/app4LkFA6G9yvhL13/pag6abyWP2OEtAAoK/form',
-    cycle: 'dated', closesOn: '2026-12-11', confirmed: true, verifiedOn: '2026-09-14',
-    note: "CEI's flagship eight-week accelerator, open to any Mizzou undergraduate or graduate student; the top five businesses at the final share $40,000 in awards. Applications for the spring 2027 cohort close December 11, 2026 — this link opens the application form." },
+    // While applications are open, point this at the application form
+    // (applyUrl in data/alliance.js). Once they close, point it at the program page.
+    url: 'https://business.missouri.edu/student-development/learning-doing/entrepreneurship-alliance',
+    cycle: 'dated', closesOn: '2026-12-11', confirmed: true, verifiedOn: '2026-12-17',
+    note: "CEI's flagship eight-week accelerator, open to any Mizzou undergraduate or graduate student; the top five businesses at the final share $40,000 in awards. Applications for the spring 2027 cohort closed December 11, 2026; the next round opens the first week of the fall 2027 semester." },
   { name: 'Entrepreneurship Quest (EQ) Accelerator', org: 'Griggs Innovators Nexus', type: 'Accelerator', phase: 1,
     url: 'https://research.missouri.edu/griggs-innovators-nexus/entrepreneur-quest-student-accelerator',
     cycle: 'dated', closesOn: '2026-09-03', confirmed: true, verifiedOn: '2026-09-14',

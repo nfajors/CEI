@@ -380,8 +380,12 @@ function renderAlliance() {
   if (!A) { sec.hidden = true; return; }
   byId('eaLede').textContent = A.lede;
   byId('eaFacts').innerHTML = A.facts.map(function (f) { return '<div class="ea-fact"><b>' + esc(f.value) + '</b><span>' + esc(f.label) + '</span></div>'; }).join('');
-  byId('eaActions').innerHTML = '<a class="ea-btn primary" href="' + esc(A.applyUrl) + '" target="_blank" rel="noopener" data-ea="apply">Apply for ' + esc(A.cohort) + ' ↗</a>'
-    + '<a class="ea-btn" href="' + esc(A.programUrl) + '" target="_blank" rel="noopener" data-ea="program">Program page ↗</a>'
+  // applyOpen: false swaps the Apply button for a "closed" note and makes the program page the main button.
+  var open = A.applyOpen !== false;
+  byId('eaActions').innerHTML = (open
+      ? '<a class="ea-btn primary" href="' + esc(A.applyUrl) + '" target="_blank" rel="noopener" data-ea="apply">Apply for ' + esc(A.cohort) + ' ↗</a>'
+      : '<span class="ea-btn closed">' + esc(A.applyClosedLabel || 'Applications closed') + '</span>')
+    + '<a class="ea-btn' + (open ? '' : ' primary') + '" href="' + esc(A.programUrl) + '" target="_blank" rel="noopener" data-ea="program">Program page ↗</a>'
     + '<a class="ea-btn" href="#ea-weeks" onclick="return openGuide(\'ea-weeks\', \'ea\')">The eight workshops ↓</a>';
   byId('eaDates').innerHTML = A.dates.map(function (d) { return '<li><b>' + esc(d.when) + '</b><span class="ea-what">' + esc(d.what) + '</span><span class="ea-dnote">' + esc(d.note) + '</span></li>'; }).join('');
   byId('eaFormat').innerHTML = A.format.map(function (f) { return '<li><b>' + esc(f.title) + '</b> ' + esc(f.text) + '</li>'; }).join('');
@@ -390,6 +394,7 @@ function renderAlliance() {
     return '<li><div class="ea-app-q"><b>' + esc(a.q) + '</b><span>' + esc(a.hint) + '</span></div>' + guideLinks(a.guide) + '</li>';
   }).join('');
   byId('eaAppNote').textContent = A.applicationNote || '';
+  if (A.applicationSub && byId('eaAppSub')) byId('eaAppSub').textContent = A.applicationSub;
   var about = byId('eaAbout');
   if (about) { if (A.about && A.about.length) about.innerHTML = A.about.map(function (a) { return '<div><dt>' + esc(a.title) + '</dt><dd>' + esc(a.text) + '</dd></div>'; }).join(''); else byId('ea-about').hidden = true; }
   renderAwards(A.awards);

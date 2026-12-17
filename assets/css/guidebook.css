@@ -953,6 +953,7 @@ a.kpi:hover { background: var(--gold-tint-3); }
 .ea-btn:hover { border-color: var(--ea-bright); color: var(--ea-bright); }
 .ea-btn.primary { background: var(--ea-bright); color: var(--ea-deep); border-color: var(--ea-bright); }
 .ea-btn.primary:hover { background: var(--paper); border-color: var(--paper); color: var(--ea-deep); }
+.ea-btn.closed, .ea-btn.closed:hover { border-style: dashed; border-color: rgba(255, 255, 255, 0.45); color: rgba(255, 255, 255, 0.8); cursor: default; }
 
 .ea-body { padding: 56px 24px 0; }
 .ea-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
