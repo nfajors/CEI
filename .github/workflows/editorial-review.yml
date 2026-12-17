@@ -51,7 +51,8 @@ jobs:
         if: steps.due.outputs.open == 'true'
         run: |
           {
-            echo "Checklist from [EDITORIAL.md](EDITORIAL.md). Tick each item, then close this issue."
+            # Issue bodies resolve relative links against /issues/, so link the file absolutely.
+            echo "Checklist from [EDITORIAL.md](${{ github.server_url }}/${{ github.repository }}/blob/HEAD/EDITORIAL.md). Tick each item, then close this issue."
             echo
             if [ "${{ steps.which.outputs.kind }}" = "semester" ]; then
               sed -n '/^## The semester refresh/,/^## /p' EDITORIAL.md | sed '$d'

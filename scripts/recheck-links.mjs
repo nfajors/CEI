@@ -15,7 +15,6 @@ import { execFileSync } from 'node:child_process';
 
 const [input = 'lychee.json', output = 'lychee-report.md'] = process.argv.slice(2);
 const stats = JSON.parse(fs.readFileSync(input, 'utf8'));
-const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 // Same rule as lychee's --accept: 2xx, plus 403 and 429 (sites that block robots or rate-limit).
 const ok = code => (code >= 200 && code < 400) || code === 403 || code === 429;
 
@@ -24,7 +23,7 @@ function curl(url) {
     try {
       const out = execFileSync('curl', [
         '--http1.1', '--location', '--silent', '--show-error', '--output', '/dev/null',
-        '--max-time', '30', '--user-agent', UA,
+        '--max-time', '30',
         '--header', 'Accept: text/html,application/xhtml+xml,*/*;q=0.8',
         '--write-out', '%{http_code}', url,
       ], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
@@ -48,7 +47,12 @@ for (const map of [stats.error_map || {}, stats.timeout_map || {}]) {
       const lycheeText = e.status?.text || 'Error';
       if (!seen.has(e.url)) seen.set(e.url, curl(e.url));
       const again = seen.get(e.url);
-      if (ok(again.code)) { if (!rescued.some(r => r.url === e.url)) rescued.push({ url: e.url, was: lycheeText }); continue; }
+      if (ok(again.code)) {
+        const r = rescued.find(r => r.url === e.url);
+        if (!r) rescued.push({ url: e.url, was: lycheeText });
+        else if (r.was.includes('(cached)')) r.was = lycheeText;  // keep the first real reason
+        continue;
+      }
       const code = again.code || lycheeCode;
       const label = code ? `[${code}]` : '[ERROR]';
       const why = again.code ? `HTTP ${again.code} on re-check` : `${lycheeText}; re-check: ${again.error}`;
@@ -73,7 +77,7 @@ if (failures.length) {
 }
 if (rescued.length) {
   lines.push('<details><summary>' + `${rescued.length} link${rescued.length === 1 ? '' : 's'} failed in lychee but loaded on re-check (not broken)` + '</summary>', '');
-  for (const r of rescued) lines.push(`* <${r.url}>: ${r.was}`);
+  for (const r of rescued) lines.push(`* <${r.url}>: ${r.was.replace(/ \(error sending request.*$/, '')}`);
   lines.push('', '</details>', '');
 }
 lines.push(`Checked ${stats.total} links (${stats.unique ?? stats.total} unique); ${stats.excludes ?? 0} excluded.`);
