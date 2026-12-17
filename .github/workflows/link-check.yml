@@ -59,8 +59,10 @@ jobs:
             --exclude-path assets/vendor
             --exclude 'workatastartup\.com'
             --user-agent 'Mozilla/5.0 (compatible; CEI-Guidebook-LinkCheck/1.0; +https://github.com/nfajors/CEI)'
-            --format json
             index.html data/*.js
+          # As an input, not in args: with markdown (the default) the action appends a
+          # "Full Github Actions output" line to the file, which breaks the JSON.
+          format: json
           fail: false
           output: lychee.json
 
@@ -69,7 +71,9 @@ jobs:
       # report only the ones that fail twice.
       - name: Re-check the failures
         id: recheck
-        run: node scripts/recheck-links.mjs lychee.json lychee-report.md
+        run: |
+          node scripts/recheck-links.mjs lychee.json lychee-report.md
+          cat lychee-report.md >> "$GITHUB_STEP_SUMMARY"
 
       # Keep ONE broken-links issue: update it while links fail, close it when they pass.
       - name: Find the open broken-links issue
