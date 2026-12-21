@@ -244,6 +244,7 @@ const ALLIANCE = {
         { to: 'contact-gwen-gray', label: 'Gwen Gray, business research librarian' },
         { to: 'howto-problem', label: 'How do I find a problem worth solving?' },
         { to: 'term-customer-discovery', label: 'Customer Discovery' },
+        { url: 'https://www.wiley.com/en-us/Value+Proposition+Design%3A+How+to+Create+Products+and+Services+Customers+Want-p-9781118968055', label: 'Value Proposition Design, the Strategyzer book on learning about customers' },
         { to: 'term-tam-sam-som', label: 'TAM / SAM / SOM' },
         { to: 'term-swot-analysis', label: 'SWOT Analysis' },
         { to: 'term-pestle-analysis', label: 'PESTLE Analysis' },
